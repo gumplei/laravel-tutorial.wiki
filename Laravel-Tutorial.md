@@ -24,8 +24,23 @@ You can try to start the testing server with the following command
 
 and then you would open your browser to try http://localhost:8000
 
-# Start to build an application
+## Start to build an application
+### Laravel project folder structure
 
-## Laravel project folder structure
+- app: the folder to store our code.
+- resource: to store html template, translation file and other resources file (e.g. jpeg file, css and javascript)
+- config: configuration file for each application module or extension.
+- database: database related files, such as the script for create database schema, script for populate the init data of application.
+- routes: the application route configuration.
+- test: testing script
+- vendor: folder to store all extension
+- .env: the value of the application variable.
 
 
+### Define a route to show hello world
+1. Edit the file routes/web.php
+2. Add the following line
+
+> Route::get('/hello', function() {
+>   echo('hello world');
+> });
