@@ -40,43 +40,68 @@ and then you would open your browser to try http://localhost:8000
 ### Define a route to show hello world
 1. Edit the file routes/web.php
 2. Add the following line
-
-```
+  ```
     Route::get('/hello', function() {
         echo('hello world');
     });
-```
+  ```
 
 ### Create the first view
 1. Create a new file called hello-world.blade.php in resource/views.
 2. copy the following content to that file
-
-```
+  ```
 	<html>
 		<body>
 			Hello world!
 		</body>
 	</html>
-```
+  ```
 3. update routes/web.php
-```
+  ```
     Route::get('/hello', function() {
         return view('hello-world');
     });
-```
+  ```
 4. Press the parameter from the url to the view
   Update the resources/views/hello-world.blade.php
-```
+  ```
 	<html>
 		<body>
 			Hello world! {{ $name }}
 		</body>
 	</html>
-```
+  ```
 
   Update the routes/web.php
-```
+  ```
     Route::get('/hello/{name?}', function ($name = null) {
         return view('hello-world', compact('name'));
     });
+  ```
+
+### Use Controller to handle the logic
+1. Execute the following command to create the HelloWorldController
+
+  'php artisan make:controller`
+
+2. Edit the app/Http/Controllers/HelloWorldController.php
+
+  ```
+<?php
+
+namespace App\Http\Controllers;
+
+class HelloWorldController extends Controller
+{
+    public function sayHello($name = '')
+    {
+        return view('hello-world', compact('name'));
+    }
+}
 ```
+
+3. Update the routes/web.php
+
+  `Route::get('/hello/{name?}', 'HelloWorldController@sayHello');`
+
+
